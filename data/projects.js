@@ -1,6 +1,21 @@
 export const projects = [
 
     {
+    slug: "ilera",
+    title: "Ìlera Health",
+    type: "Personal",
+    role: "Full-stack · solo",
+    year: "2026",
+    summary:
+      "Hospital management system built for Nigerian hospitals: patients, a triage queue, EMR, lab, pharmacy, wards, billing with HMO/NHIA claims, and 8 staff roles with server-checked permissions and a full audit log. The core data structures are hand-written and tested — a min-heap for triage and first-expiry drug picking, a trie for drug search, a graph for drug-interaction checks, a segment tree for revenue reports — with 201 Jest tests across 37 suites.",
+    stack: ["Next.js 16", "PostgreSQL", "Prisma", "Tailwind", "Jest", "Neon"],
+    live: "https://hms-app-tawny.vercel.app",
+    code: "https://github.com/Bacay01/hms-app",
+    image: "/projects/ilera.jpg",
+    featured: true,
+  },
+
+    {
     slug: "khoovo",
     title: "Khoovo",
     type: "Startup",
