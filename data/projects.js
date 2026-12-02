@@ -1,5 +1,20 @@
 export const projects = [
 
+  {
+    slug: "agrova",
+    title: "Agrova Farms",
+    type: "Personal",
+    role: "Full-stack · solo",
+    year: "2026",
+    summary:
+      "Online store for a mixed Nigerian farm — poultry, cattle, goats, fish, eggs and crops. Customers pin their delivery location on a map (GPS, street search or drag the pin), get a distance-based delivery fee, and track the rider live. Includes accounts with camera profile photos and password reset by email, farm-visit booking, an investor inquiry page, and an admin dashboard for orders, stock and bookings.",
+    stack: ["Next.js 16", "MongoDB", "Mongoose", "Leaflet", "Tailwind", "Resend"],
+    live: "https://agrova-farm.vercel.app",
+    code: "https://github.com/Bacay01/agrova-farm",
+    image: "/projects/agrova.jpg",
+    featured: true,
+  },
+
     {
     slug: "ilera",
     title: "Ìlera Health",
