@@ -1,6 +1,36 @@
 export const projects = [
 
   {
+    slug: "alerted",
+    title: "Alerted",
+    type: "Personal",
+    role: "Frontend · solo",
+    year: "2026",
+    summary:
+      "Spotify Wrapped for your bank account. Drop in a statement — PDF (even password-protected and 3,000+ pages), Excel or CSV — and get a story of your year: money in vs out, your biggest month and day and who took the most, the people you send to and receive from, airtime top-ups, bank charges and a money personality, ending in a shareable card. Everything is read on the device with no server and nothing stored; savings, own-account transfers and reversals are kept out of spending, and the parsers are covered by tests.",
+    stack: ["Next.js 16", "React 19", "Tailwind", "Motion", "pdf.js", "Canvas"],
+    live: "https://alerted-sable.vercel.app",
+    code: "https://github.com/Bacay01/alerted",
+    image: "/projects/alerted.jpg",
+    featured: true,
+  },
+
+  {
+    slug: "ambrelle",
+    title: "Ambrelle",
+    type: "Personal",
+    role: "Frontend · solo",
+    year: "2026",
+    summary:
+      "Mobile shopping app concept for a fictional luxury perfume store in Ibadan, built as an installable web app that sits in a phone frame on desktop. Shop by category (designer, Arabian, oils, home fragrance), product pages with sizes and layering tips, one-tap perfume combos, a signature-scent request that opens a pre-filled WhatsApp message, and checkout with pickup or delivery fees shown upfront. App-style screen transitions, morphing buttons and staggered reveals throughout.",
+    stack: ["Next.js 16", "React 19", "Tailwind", "Motion"],
+    live: "https://vektar-app.vercel.app",
+    code: "https://github.com/Bacay01/vektar-app",
+    image: "/projects/ambrelle.jpg",
+    featured: true,
+  },
+
+  {
     slug: "agrova",
     title: "Agrova Farms",
     type: "Personal",
