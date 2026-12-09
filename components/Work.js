@@ -3,12 +3,61 @@
 import { useState, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { projects } from "@/data/projects";
 import Reveal from "@/components/Reveal";
 import TextType from "@/components/TextType";
 
 const featured = projects.filter((p) => p.featured);
+
+// "alerted-sable.vercel.app" — shown in each card's address bar
+function siteLabel(p) {
+  const url = p.live || p.code;
+  if (!url) return p.title;
+  try {
+    const u = new URL(url);
+    return u.hostname.replace(/^www\./, "") + (p.live ? "" : u.pathname);
+  } catch {
+    return p.title;
+  }
+}
+
+// Every project sits in the same browser-window frame so the gallery reads as one set.
+// The front card plays a short silent clip of the real app when there is one.
+function CardMedia({ proj, isActive, reduceMotion }) {
+  const playClip = isActive && proj.video && !reduceMotion;
+  return (
+    <div className="flex h-full flex-col">
+      <div className="flex h-7 shrink-0 items-center gap-1.5 border-b border-line bg-surface px-3">
+        <span className="h-2 w-2 rounded-full bg-line" />
+        <span className="h-2 w-2 rounded-full bg-line" />
+        <span className="h-2 w-2 rounded-full bg-line" />
+        <span className="mx-auto max-w-[70%] truncate rounded-full bg-bg px-3 py-0.5 font-mono text-[10px] text-muted">{siteLabel(proj)}</span>
+        <span className="w-10" />
+      </div>
+      <div className="relative flex-1 overflow-hidden bg-bg">
+        {playClip ? (
+          <video
+            key={proj.video}
+            src={proj.video}
+            poster={proj.image}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={`${proj.title} in use`}
+            className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-top"
+          />
+        ) : proj.image ? (
+          <Image src={proj.image} alt={`${proj.title} homepage`} fill draggable={false} sizes="(max-width: 768px) 70vw, 540px" className="pointer-events-none select-none object-cover object-top" />
+        ) : (
+          <div className="grid h-full place-items-center px-4 text-center font-display text-2xl font-extrabold tracking-tight">{proj.title}</div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function circularOffset(i, active, count) {
   let off = i - active;
@@ -28,6 +77,7 @@ function cardPose(off) {
 
 export default function Work() {
   const [active, setActive] = useState(0);
+  const reduceMotion = useReducedMotion();
   const count = featured.length;
   const go = useCallback((d) => setActive((a) => (a + d + count) % count), [count]);
   const p = featured[active];
@@ -100,13 +150,7 @@ export default function Work() {
                   }}
                   className={`absolute inset-0 overflow-hidden rounded-box border border-line bg-surface text-left shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] ${isActive ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"}`}
                 >
-                  {proj.image ? (
-                    <Image src={proj.image} alt={`${proj.title} homepage`} fill draggable={false} sizes="(max-width: 768px) 70vw, 540px" className="pointer-events-none select-none object-cover object-top" />
-                  ) : (
-                    <div className="grid h-full place-items-center px-4 text-center font-mono text-xs uppercase tracking-widest text-muted">
-                      {proj.title}
-                    </div>
-                  )}
+                  <CardMedia proj={proj} isActive={isActive} reduceMotion={reduceMotion} />
                 </motion.button>
               );
             })}

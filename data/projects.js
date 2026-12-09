@@ -12,6 +12,7 @@ export const projects = [
     live: "https://alerted-sable.vercel.app",
     code: "https://github.com/Bacay01/alerted",
     image: "/projects/alerted.jpg",
+    video: "/projects/alerted.mp4",
     featured: true,
   },
 
@@ -27,6 +28,7 @@ export const projects = [
     live: "https://vektar-app.vercel.app",
     code: "https://github.com/Bacay01/vektar-app",
     image: "/projects/ambrelle.jpg",
+    video: "/projects/ambrelle.mp4",
     featured: true,
   },
 
@@ -72,7 +74,7 @@ export const projects = [
     live: "https://khoovo.com",
     code: null,
     image: null, // "/projects/khoovo.jpg"
-    featured: true,
+    featured: false,
   },
   {
     slug: "crestview",
@@ -86,21 +88,7 @@ export const projects = [
     live: null,
     code: null,
     image: null, // "/projects/crestview.jpg"
-    featured: true,
-  },
-  {
-    slug: "melmel",
-    title: "Melmel Integrated Services",
-    type: "Client",
-    role: "Backend developer · team of 2",
-    year: "2026",
-    summary:
-      "Website for a Nigerian multi-business — logistics, farm, dry cleaning and a grill restaurant. I built the backend: parcel tracking with PDF labels, live Paystack payments with webhook verification, menu management and a 9-section admin dashboard.",
-    stack: ["React", "Node.js", "Express", "MongoDB", "Paystack", "Cloudinary"],
-    live: "https://melmelhub.com",
-    code: null,
-    image: null, // "/projects/melmel.jpg"
-    featured: true,
+    featured: false,
   },
   {
     slug: "nestly",
